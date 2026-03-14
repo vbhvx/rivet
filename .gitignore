@@ -1,0 +1,105 @@
+node_modules
+dist
+data
+uploads
+.env
+uploads-test
+uploads-test-lifecycle
+.taste-skill
+.agents
+skills-lock.json
+.claude/skills
+.agents/
+.taste-skill/
+.claude/skills/
+
+# Additional ignore rules (env, media, OS, caches, build)
+# Operating System
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# Environment & secrets
+.env.*
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Images & media
+imgs/
+images/
+img/
+shots/
+screenshots/
+media/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.svg
+*.ico
+*.bmp
+*.tiff
+*.avif
+*.mp4
+*.mov
+*.avi
+*.webm
+*.mp3
+*.wav
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build & runtime outputs
+.next/
+out/
+dist/
+build/
+.turbo/
+.vercel/
+.cache/
+.vitest/
+coverage/
+*.tsbuildinfo
+target/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local databases, caches, tool workspaces & logs
+.pgdata/
+.clerk/
+.tmp/
+tmp/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
