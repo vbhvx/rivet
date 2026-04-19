@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rivet docs: quick start, configuration, API reference and deployment</title>
+<meta name="description" content="Rivet documentation: quick start, environment variables, authentication, the public /v1 API, the app JSON API, Docker deployment and testing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rivet docs: quick start, configuration, API reference and deployment">
+<meta property="og:description" content="Rivet documentation: quick start, environment variables, authentication, the public /v1 API, the app JSON API, Docker deployment and testing.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<!-- <link rel="canonical" href="https://[the client's domain]/docs.html"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+
+<style>
+.docs-wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter, 24px); padding-top: calc(var(--nav) + var(--s-8)); padding-bottom: var(--s-10); align-items: start; }
+.docs-nav { grid-column: 1 / span 3; position: sticky; top: calc(var(--nav) + var(--s-5)); align-self: start; max-height: calc(100svh - var(--nav) - var(--s-7)); overflow-y: auto; padding-right: var(--s-3); font-size: var(--t-small); }
+.docs-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.docs-nav a { display: block; padding: 6px 0 6px var(--s-3); border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; min-height: 32px; }
+.docs-nav a:hover { color: var(--ink); }
+.docs-nav a.active { color: var(--ink); border-left-color: var(--action); font-weight: 500; }
+.docs-nav .sub a { padding-left: var(--s-5); }
+.docs-body { grid-column: 4 / -1; min-width: 0; }
+.docs-body h1 { font: var(--display-weight) var(--ly-h1-quiet)/1.05 var(--font-display); letter-spacing: var(--display-tracking); margin: 0; }
+.doc-lead { font-size: var(--t-lead); margin: var(--s-4) 0 0; max-width: 56ch; }
+.docs-body section { margin-top: var(--s-10); }
+.docs-body section[id], .docs-body [id] { scroll-margin-top: calc(var(--nav) + var(--s-5)); }
+.docs-body h2 { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: 0 0 var(--s-5); padding-top: var(--s-7); border-top: 1px solid var(--line); }
+.docs-body h3 { font: 500 var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-7) 0 var(--s-3); }
+.docs-body h4 { font: 500 var(--t-lead)/1.3 var(--font-text); margin: var(--s-6) 0 var(--s-3); }
+.docs-body p { margin: 0 0 var(--s-4); max-width: 68ch; }
+.docs-body code { font: 400 0.9em/1.4 var(--font-mono); background: var(--surface); padding: 1px 6px; border-radius: var(--r-sm); overflow-wrap: anywhere; }
+.docs-body pre { margin: 0 0 var(--s-5); padding: var(--s-5); background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-md); overflow-x: auto; font: 400 14px/1.6 var(--font-mono); }
+.docs-body pre code { background: none; padding: 0; color: inherit; font: inherit; overflow-wrap: normal; }
+.docs-body .table-wrap { overflow-x: auto; max-width: 100%; margin-bottom: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-md); }
+.docs-body table { border-collapse: collapse; width: 100%; font-size: var(--t-small); }
+.docs-body th, .docs-body td { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); }
+.docs-body th { font-weight: 500; color: var(--muted); background: var(--surface); }
+.docs-body tr:last-child td { border-bottom: 0; }
+.docs-body table { table-layout: auto; }
+.docs-body td code { white-space: normal; overflow-wrap: anywhere; }
+.docs-body table code { background: none; padding: 0; }
+.method { display: inline-block; min-width: 58px; font: 500 12px/1 var(--font-mono); color: var(--muted); margin-right: var(--s-2); }
+.doc-list { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: grid; gap: var(--s-3); max-width: 68ch; }
+.doc-list li { padding-left: var(--s-5); position: relative; }
+.doc-list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 8px; height: 2px; background: var(--action); }
+@media (max-width: 1023px) {
+  .docs-wrap { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--nav) + var(--s-6)); }
+  .docs-nav, .docs-body { grid-column: 1 / -1; }
+  .docs-nav { position: static; max-height: 220px; margin-bottom: var(--s-7); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); }
+}
+@media (max-width: 639px) { .docs-body th, .docs-body td { padding: var(--s-2) var(--s-2); } .docs-body .table-wrap { margin-inline: 0; } }
+</style>
+</head>
+<body>
+<!-- type: software (developer tool, SaaS starter kit). deal: hero none (a reference page: sticky sidebar and long article instead of one-screen sections), nav nav-centre, close close-type, footer footer-dark, rhythm dark-band (re-dealt from space: iris-opens needs a section on a second ground), buttons solid (re-dealt from tonal: its secondary fill sat 1.2:1 off the ground), mark stack, palette cool-grey-cobalt, type urbanist + DM Mono, radius sharp
+     moments: none -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/"><span class="mark" data-mark="stack" aria-hidden="true"></span>Rivet</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="/explore.html">Explore</a></div>
+      <div class="nav__item"><a class="nav__link" href="/pricing.html">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="/docs.html" aria-current="page">Docs</a></div>
+      <div class="nav__item"><a class="nav__link" href="/about.html">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="/contact.html">Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="/app/#/login">Log in</a>
+      <a class="btn btn--primary" href="/app/#/signup">Sign up</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap docs-wrap">
+<nav class="docs-nav" aria-label="On this page">
+<ul>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#authentication">Authentication</a></li>
+<li><a href="#api-reference">API reference</a></li>
+<li class="sub"><a href="#v1-api">Public /v1 API</a></li>
+<li class="sub"><a href="#app-api">App JSON API</a></li>
+<li class="sub"><a href="#api-auth">Auth</a></li><li class="sub"><a href="#api-onboarding">Onboarding</a></li><li class="sub"><a href="#api-account">Account</a></li><li class="sub"><a href="#api-security">Security</a></li><li class="sub"><a href="#api-workspaces">Workspaces</a></li><li class="sub"><a href="#api-projects">Projects</a></li><li class="sub"><a href="#api-products">Products</a></li><li class="sub"><a href="#api-analytics">Analytics and dashboard</a></li><li class="sub"><a href="#api-notifications">Notifications</a></li><li class="sub"><a href="#api-inbox">Inbox</a></li><li class="sub"><a href="#api-billing">Billing</a></li><li class="sub"><a href="#api-files">Files</a></li><li class="sub"><a href="#api-keys">API keys</a></li><li class="sub"><a href="#api-support">Support</a></li>
+<li><a href="#deployment">Deployment</a></li>
+<li><a href="#testing">Testing</a></li>
+</ul>
+</nav>
+<article class="docs-body" aria-label="Documentation">
+<h1>Rivet starter kit documentation</h1>
+<p class="doc-lead">Everything you need to run, configure, extend and deploy Rivet.</p>
+
+<section id="quick-start">
+<h2>Quick start</h2>
+<p>Requires Node 22.13 or newer.</p>
+<pre><code>npm install
+npm run dev     # http://localhost:3000
+npm test</code></pre>
+<p>Open <code>http://localhost:3000</code> for this site and <code>/app/</code> for the signed-in app. Development uses a built-in dev JWT secret, and outgoing email is logged to the console.</p>
+<p>To add a feature: create <code>src/routes/foo.ts</code>, mount it in <code>createApp</code>, add a table in <code>db.ts</code> and add tests.</p>
+</section>
+
+<section id="configuration">
+<h2>Configuration</h2>
+<p>Configure through environment variables. Copy <code>.env.example</code> and export the values you need.</p>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>NODE_ENV</code></td><td>development</td><td>Set to <code>production</code> in deployments; enables strict checks.</td></tr><tr><td><code>PORT</code></td><td>3000</td><td>HTTP port.</td></tr><tr><td><code>JWT_SECRET</code></td><td>dev-only default</td><td>Signing secret, 32+ chars. <strong>Required in production.</strong></td></tr><tr><td><code>DATABASE_PATH</code></td><td>./data/app.db</td><td>SQLite file location (<code>/data/app.db</code> in Docker).</td></tr><tr><td><code>UPLOAD_DIR</code></td><td>./uploads</td><td>Where uploaded files are stored.</td></tr><tr><td><code>API_RATE_LIMIT_PER_MIN</code></td><td>60</td><td>Requests per minute, per API key.</td></tr><tr><td><code>MAX_UPLOAD_MB</code></td><td>10</td><td>Maximum upload size in megabytes.</td></tr><tr><td><code>APP_URL</code></td><td>http://localhost:3000</td><td>Public base URL, used in emails and OAuth callbacks.</td></tr><tr><td><code>MAIL_FROM</code></td><td>Rivet &lt;no-reply@localhost&gt;</td><td>From address for outgoing email. In development, emails are logged to the console instead of sent.</td></tr><tr><td><code>AUTH_RATE_LIMIT</code></td><td>100</td><td>Maximum POSTs per IP per 15 minutes on <code>/api/auth/*</code>.</td></tr><tr><td><code>TRUST_PROXY</code></td><td>0</td><td>Set to <code>1</code> behind a reverse proxy so <code>req.ip</code> is the real client IP.</td></tr><tr><td><code>GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET</code></td><td>(unset)</td><td>Enable Google sign-in.</td></tr><tr><td><code>GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET</code></td><td>(unset)</td><td>Enable GitHub sign-in.</td></tr></tbody></table></div>
+</section>
+
+<section id="authentication">
+<h2>Authentication</h2>
+<p>Rivet uses signed JWTs. Register or log in to receive a token, then send it on every app API call:</p>
+<pre><code>curl -X POST http://localhost:3000/api/auth/login \
+  -H "content-type: application/json" \
+  -d '{"email":"you@example.com","password":"correct horse battery"}'
+
+curl http://localhost:3000/api/auth/me \
+  -H "authorization: Bearer &lt;token&gt;"</code></pre>
+<ul class="doc-list">
+<li><strong>Email verification and reset:</strong> <code>/verify-email</code>, <code>/resend-verification</code>, <code>/forgot-password</code>, <code>/reset-password</code>. In development the emails are written to the server console.</li>
+<li><strong>Two-factor:</strong> enable TOTP or email codes under <code>/api/security</code>. When MFA is on, login returns a challenge that you complete with <code>POST /api/auth/mfa/verify</code>.</li>
+<li><strong>OAuth:</strong> set the Google and/or GitHub client variables, then list providers with <code>GET /api/auth/oauth/providers</code> and redirect users to <code>/api/auth/oauth/:provider/start</code>.</li>
+<li><strong>Sessions:</strong> list and revoke from <code>/api/security/sessions</code>.</li>
+<li><strong>API keys</strong> (for the public <code>/v1</code> API) are separate from JWTs. See below.</li>
+</ul>
+<p>Errors are JSON: <code>{"error":"message"}</code>, and validation failures return status 400 with <code>{"error":"Validation failed","issues":[...]}</code>.</p>
+</section>
+
+<section id="api-reference">
+<h2>API reference</h2>
+
+<h3 id="v1-api">Public /v1 API (API key)</h3>
+<p>Create a key in the app (or <code>POST /api/keys</code> with your JWT). The plaintext key (<code>rk_...</code>) is shown once; only a SHA-256 hash is stored. Send it as <code>x-api-key</code>, or as <code>Authorization: Bearer rk_...</code>.</p>
+<h4>Rate limiting and metering</h4>
+<p>Each key is limited to <code>API_RATE_LIMIT_PER_MIN</code> requests per fixed one-minute window (default 60). Every response includes:</p>
+<div class="table-wrap"><table><thead><tr><th>Header</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>X-RateLimit-Limit</code></td><td>Requests allowed per minute</td></tr>
+<tr><td><code>X-RateLimit-Remaining</code></td><td>Requests left in the current window</td></tr>
+<tr><td><code>Retry-After</code></td><td>Seconds until the window resets (only on 429)</td></tr></tbody></table></div>
+<p>Status codes: <code>401</code> missing, invalid or revoked key; <code>429</code> rate limit exceeded; <code>400</code> validation error. Every call is recorded as usage and shown in the app and in <code>GET /api/keys/usage/summary</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/v1/whoami</code></td><td>Returns {keyId, userId} for the calling key</td></tr><tr><td><span class="method">POST</span> <code>/v1/text/slugify</code></td><td>Body {text} (max 5000 chars). Returns {slug}</td></tr><tr><td><span class="method">POST</span> <code>/v1/text/stats</code></td><td>Body {text} (max 100000 chars). Returns {characters, words, readingTimeMinutes}</td></tr></tbody></table></div>
+<pre><code>curl -X POST http://localhost:3000/v1/text/stats \
+  -H "x-api-key: rk_your_key" -H "content-type: application/json" \
+  -d '{"text":"The quick brown fox"}'
+# {"characters":19,"words":4,"readingTimeMinutes":1}</code></pre>
+<p>Add endpoints in <code>src/routes/v1.ts</code>; they inherit authentication, rate limits and metering.</p>
+<h4>Public demo and site endpoints</h4>
+<div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/catalog</code></td><td>Templates, modules and add-ons (no auth)</td></tr><tr><td><span class="method">GET</span> <code>/api/plans</code></td><td>Pricing plans (no auth)</td></tr><tr><td><span class="method">POST</span> <code>/api/demo/slugify</code></td><td>Demo slugify, body {text} (no auth)</td></tr><tr><td><span class="method">POST</span> <code>/api/demo/stats</code></td><td>Demo text statistics, body {text} (no auth)</td></tr><tr><td><span class="method">POST</span> <code>/api/contact</code></td><td>Contact form, body {name, email, subject?, message}; returns 201 {ok:true}</td></tr><tr><td><span class="method">GET</span> <code>/health</code></td><td>Liveness check</td></tr></tbody></table></div>
+
+<h3 id="app-api">App JSON API (JWT Bearer)</h3>
+<p>These endpoints back the signed-in app. Send <code>Authorization: Bearer &lt;token&gt;</code> (except the public auth routes). Billing uses a <strong>simulated provider</strong>; swap in Stripe before charging real money. Email delivery logs to the console in development.</p>
+<h3 id="api-auth">Auth</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">POST</span> <code>/api/auth/register</code></td><td>Create an account</td></tr><tr><td><span class="method">POST</span> <code>/api/auth/login</code></td><td>Log in; returns a token, or an MFA challenge</td></tr><tr><td><span class="method">POST</span> <code>/api/auth/logout</code></td><td>End the current session</td></tr><tr><td><span class="method">POST</span> <code>/api/auth/verify-email</code></td><td>Confirm an email address with a token</td></tr><tr><td><span class="method">POST</span> <code>/api/auth/resend-verification</code></td><td>Send a new verification email</td></tr><tr><td><span class="method">POST</span> <code>/api/auth/forgot-password</code></td><td>Request a password reset email</td></tr><tr><td><span class="method">POST</span> <code>/api/auth/reset-password</code></td><td>Set a new password using a reset token</td></tr><tr><td><span class="method">POST</span> <code>/api/auth/mfa/verify</code></td><td>Complete login with a second factor</td></tr><tr><td><span class="method">POST</span> <code>/api/auth/reactivate</code></td><td>Reactivate a deactivated account</td></tr><tr><td><span class="method">GET</span> <code>/api/auth/me</code></td><td>Current user</td></tr><tr><td><span class="method">GET</span> <code>/api/auth/oauth/providers</code></td><td>List configured OAuth providers</td></tr><tr><td><span class="method">GET</span> <code>/api/auth/oauth/:provider/start</code></td><td>Begin OAuth sign-in (google, github)</td></tr></tbody></table></div><h3 id="api-onboarding">Onboarding</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/onboarding</code></td><td>Read onboarding state</td></tr><tr><td><span class="method">PUT</span> <code>/api/onboarding</code></td><td>Update onboarding progress</td></tr></tbody></table></div><h3 id="api-account">Account</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/account</code></td><td>Read profile and settings</td></tr><tr><td><span class="method">PATCH</span> <code>/api/account</code></td><td>Update profile and settings</td></tr><tr><td><span class="method">POST</span> <code>/api/account/deactivate</code></td><td>Deactivate the account (reversible)</td></tr><tr><td><span class="method">DELETE</span> <code>/api/account</code></td><td>Permanently delete the account</td></tr></tbody></table></div><h3 id="api-security">Security</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/security</code></td><td>Security overview (MFA status)</td></tr><tr><td><span class="method">POST</span> <code>/api/security/totp/setup</code></td><td>Start authenticator-app setup</td></tr><tr><td><span class="method">POST</span> <code>/api/security/totp/enable</code></td><td>Confirm and enable TOTP</td></tr><tr><td><span class="method">POST</span> <code>/api/security/email-otp/enable</code></td><td>Start email-code MFA setup</td></tr><tr><td><span class="method">POST</span> <code>/api/security/email-otp/confirm</code></td><td>Confirm email-code MFA</td></tr><tr><td><span class="method">POST</span> <code>/api/security/mfa/disable</code></td><td>Disable MFA</td></tr><tr><td><span class="method">POST</span> <code>/api/security/password</code></td><td>Change password</td></tr><tr><td><span class="method">DELETE</span> <code>/api/security/sessions</code></td><td>Sign out every session except this one (GET /api/security lists sessions)</td></tr><tr><td><span class="method">DELETE</span> <code>/api/security/sessions/:id</code></td><td>Revoke a session</td></tr></tbody></table></div><h3 id="api-workspaces">Workspaces</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/workspaces</code></td><td>List workspaces</td></tr><tr><td><span class="method">POST</span> <code>/api/workspaces</code></td><td>Create a workspace</td></tr><tr><td><span class="method">PATCH</span> <code>/api/workspaces/:id</code></td><td>Update a workspace</td></tr><tr><td><span class="method">DELETE</span> <code>/api/workspaces/:id</code></td><td>Delete a workspace</td></tr></tbody></table></div><h3 id="api-projects">Projects</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/projects</code></td><td>List projects</td></tr><tr><td><span class="method">POST</span> <code>/api/projects</code></td><td>Create a project</td></tr><tr><td><span class="method">GET</span> <code>/api/projects/:id</code></td><td>Read a project</td></tr><tr><td><span class="method">PATCH</span> <code>/api/projects/:id</code></td><td>Update a project</td></tr><tr><td><span class="method">DELETE</span> <code>/api/projects/:id</code></td><td>Delete a project</td></tr><tr><td><span class="method">GET</span> <code>/api/projects/:id/generate</code></td><td>Download the generated starter as a zip</td></tr><tr><td><span class="method">GET</span> <code>/api/projects/:id/deployments</code></td><td>List deployments</td></tr><tr><td><span class="method">POST</span> <code>/api/projects/:id/deployments</code></td><td>Record a deployment (Rivet records deploys, it does not host them)</td></tr><tr><td><span class="method">POST</span> <code>/v1/projects/:id/deployments</code></td><td>Same, authenticated with <code>x-api-key</code> — use this from CI</td></tr></tbody></table></div><h3 id="api-products">Products</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/products</code></td><td>List products and install state</td></tr><tr><td><span class="method">POST</span> <code>/api/products/:slug/install</code></td><td>Install a product</td></tr><tr><td><span class="method">DELETE</span> <code>/api/products/:slug</code></td><td>Uninstall a product</td></tr></tbody></table></div><h3 id="api-analytics">Analytics and dashboard</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/analytics</code></td><td>Usage and activity analytics</td></tr><tr><td><span class="method">GET</span> <code>/api/dashboard</code></td><td>Dashboard summary</td></tr></tbody></table></div><h3 id="api-notifications">Notifications</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/notifications</code></td><td>List notifications</td></tr><tr><td><span class="method">POST</span> <code>/api/notifications/read</code></td><td>Mark notifications read</td></tr><tr><td><span class="method">GET</span> <code>/api/notifications/stream</code></td><td>Server-sent events stream of new notifications</td></tr></tbody></table></div><h3 id="api-inbox">Inbox</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/inbox/threads</code></td><td>List threads</td></tr><tr><td><span class="method">POST</span> <code>/api/inbox/threads</code></td><td>Start a thread</td></tr><tr><td><span class="method">GET</span> <code>/api/inbox/threads/:id/messages</code></td><td>List messages in a thread</td></tr><tr><td><span class="method">POST</span> <code>/api/inbox/threads/:id/messages</code></td><td>Reply in a thread</td></tr></tbody></table></div><h3 id="api-billing">Billing (simulated provider, swap in Stripe)</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/billing</code></td><td>Subscription and payment-method overview</td></tr><tr><td><span class="method">POST</span> <code>/api/billing/payment-methods</code></td><td>Add a payment method</td></tr><tr><td><span class="method">DELETE</span> <code>/api/billing/payment-methods/:id</code></td><td>Remove a payment method</td></tr><tr><td><span class="method">GET</span> <code>/api/billing/invoices</code></td><td>List invoices</td></tr><tr><td><span class="method">POST</span> <code>/api/billing/subscription</code></td><td>Change plan, body {plan}</td></tr><tr><td><span class="method">POST</span> <code>/api/billing/subscription/cancel</code></td><td>Cancel at period end</td></tr><tr><td><span class="method">POST</span> <code>/api/billing/subscription/resume</code></td><td>Resume a cancelled subscription</td></tr></tbody></table></div><h3 id="api-files">Files</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">POST</span> <code>/api/files</code></td><td>Upload (multipart field file)</td></tr><tr><td><span class="method">GET</span> <code>/api/files</code></td><td>List your files</td></tr><tr><td><span class="method">GET</span> <code>/api/files/:id/download</code></td><td>Download a file</td></tr><tr><td><span class="method">DELETE</span> <code>/api/files/:id</code></td><td>Delete a file</td></tr></tbody></table></div><h3 id="api-keys">API keys</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">POST</span> <code>/api/keys</code></td><td>Create a key (plaintext shown once)</td></tr><tr><td><span class="method">GET</span> <code>/api/keys</code></td><td>List keys</td></tr><tr><td><span class="method">DELETE</span> <code>/api/keys/:id</code></td><td>Revoke a key</td></tr><tr><td><span class="method">GET</span> <code>/api/keys/usage/summary</code></td><td>Usage summary for your keys</td></tr></tbody></table></div><h3 id="api-support">Support</h3><div class="table-wrap"><table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody><tr><td><span class="method">GET</span> <code>/api/support/articles</code></td><td>Help articles</td></tr></tbody></table></div>
+</section>
+
+<section id="deployment">
+<h2>Deployment</h2>
+<h3>Docker</h3>
+<p>The Dockerfile is multi-stage: it builds TypeScript, then runs a slim Node image as a non-root user with a <code>/health</code> health check and a <code>/data</code> volume for SQLite and uploads.</p>
+<pre><code>docker build -t rivet .
+docker run -p 3000:3000 -e JWT_SECRET=$(openssl rand -hex 32) -v rivet-data:/data rivet</code></pre>
+<h3>Docker Compose</h3>
+<pre><code>export JWT_SECRET=$(openssl rand -hex 32)
+docker compose up -d --build</code></pre>
+<p>Data lives in the <code>app-data</code> volume. Any container host (Fly, Railway, Render, ECS) works: mount a persistent volume at <code>/data</code> and set <code>JWT_SECRET</code>.</p>
+<h3>CI</h3>
+<p><code>.github/workflows/ci.yml</code> runs on pushes to <code>main</code> and on pull requests: install, typecheck, test, build and a Docker image build.</p>
+<h3>Scaling notes</h3>
+<p>SQLite and local-disk uploads suit a single instance. To scale out, swap <code>db.ts</code> for Postgres and the upload storage for S3.</p>
+</section>
+
+<section id="testing">
+<h2>Testing</h2>
+<pre><code>npm test             # run the suite
+npm run typecheck    # TypeScript</code></pre>
+<p>Tests live in <code>test/</code> and use Vitest with Supertest against the app factory, so they run fast without opening a port. Add a test alongside every new route, and CI will run it on each push.</p>
+</section>
+</article>
+</div>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Start your SaaS from a working base</h2>
+        <p>The Starter plan is free. No card needed to sign up.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="/app/#/signup">Get started<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="/"><span class="mark" data-mark="stack" aria-hidden="true"></span>Rivet</a>
+          <p class="footer__lede">A SaaS starter kit in TypeScript.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="/explore.html">Explore</a></li><li><a href="/pricing.html">Pricing</a></li><li><a href="/docs.html">Docs</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Developers</h3><ul><li><a href="/docs.html#quick-start">Quick start</a></li><li><a href="/docs.html#api-reference">API reference</a></li><li><a href="/docs.html#deployment">Deployment</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li><li><a href="/app/#/help">In-app help</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Account</h3><ul><li><a href="/app/#/login">Log in</a></li><li><a href="/app/#/signup">Sign up</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Rivet</span>
+        <div class="socials"></div>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll(".docs-nav a"));
+  var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove("active");});var a=map[e.target.id];if(a)a.classList.add("active");}});
+  },{rootMargin:"-96px 0px -70% 0px"});
+  Object.keys(map).forEach(function(id){var n=document.getElementById(id);if(n)io.observe(n);});
+})();
+</script>
+</body>
+</html>
